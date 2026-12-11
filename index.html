@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лорди - Мебель — мебель для вашего дома</title>
+<meta name="description" content="Диваны, шкафы, кухни и кровати. Свой шоурум, доставка и сборка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EAEB; --white:#F7F8F8; --ink:#101214; --slate:#1B2126;
+  --steel:#66707A; --line:#B9BFC4; --blue:#BCD2DF; --blue-d:#8FB3C8;
+  --cond:'IBM Plex Sans Condensed','Arial Narrow',sans-serif; --sans:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--line);filter:grayscale(.45) contrast(1.03);transition:filter .4s,transform .6s}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--blue-d);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5vw,64px)}
+.btn{display:inline-block;padding:18px 34px;border-radius:2px;font-weight:600;font-size:16px;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:var(--blue);color:var(--ink);border-color:var(--ink)}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:-.01em}
+nav{display:flex;gap:32px;font-size:15px;color:var(--steel)}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.hero h1{grid-column:1/10;grid-row:1;font-size:clamp(56px,10.5vw,150px);font-weight:700;position:relative;z-index:2;padding-bottom:40px}
+.hero-img{grid-column:7/13;grid-row:1/3;position:relative;margin-top:60px;aspect-ratio:4/5}
+.hero-img::before{content:"";position:absolute;inset:-18px 18px 18px -18px;background:var(--blue);z-index:-1}
+.hero-img img{position:relative}
+.hero-text{grid-column:1/6;grid-row:2;align-self:start;padding-bottom:60px}
+.hero-text p{font-size:21px;line-height:1.45;max-width:24ch;margin-bottom:34px;padding-top:22px;border-top:2px solid var(--ink)}
+
+/* categories */
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;padding-top:18px;border-top:2px solid var(--ink)}
+.head p{color:var(--steel);max-width:34ch}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:290px 290px;gap:12px}
+.cat{position:relative;overflow:hidden;background:var(--line)}
+.cat:nth-child(1){grid-row:1/3}
+.cat:nth-child(4){grid-column:2/4}
+.cat:hover img{filter:grayscale(0);transform:scale(1.04)}
+.cat div{position:absolute;left:0;bottom:0;background:var(--white);padding:14px 22px 16px 18px;border-top:4px solid var(--blue-d)}
+.cat h3{font-size:30px}
+.cat span{font-size:14px;color:var(--steel)}
+
+/* why */
+.why{background:var(--slate);color:var(--white)}
+.why .head{border-color:var(--blue)}
+.why .head p{color:#9AA5AE}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.why-item{padding:8px 36px 8px 36px;border-left:1px solid #3A444C}
+.why-item:first-child{padding-left:0;border-left:0}
+.why-item svg{width:46px;height:46px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:square;margin-bottom:60px}
+.why-item h3{font-size:32px;margin-bottom:14px}
+.why-item p{color:#A7B1B9}
+
+/* goods */
+.goods{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}
+.good:nth-child(3n+2){margin-top:64px}
+.good .ph{aspect-ratio:4/5;overflow:hidden;margin-bottom:14px}
+.good:hover img{filter:grayscale(0);transform:scale(1.04)}
+.good h3{font-size:26px;font-weight:600;margin-bottom:8px}
+.good .row{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:8px;color:var(--steel);font-size:15px}
+.good .price{color:var(--ink);font-weight:600}
+.more{margin-top:70px}
+.btn-line{background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+
+/* contact */
+.contact{padding:0}
+.box{display:grid;grid-template-columns:1.3fr 1fr;background:var(--blue)}
+.box-text{padding:80px 56px 80px 0;margin-left:max(28px,calc((100vw - 1240px)/2 + 28px))}
+.box h2{margin-bottom:18px;max-width:11ch}
+.box p{max-width:40ch}
+.box-btns{background:var(--ink);padding:80px 56px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.box-btns .btn{border-color:var(--white);color:var(--white);display:flex;justify-content:space-between;align-items:center}
+.box-btns .btn:hover{background:var(--white);color:var(--ink)}
+footer{padding:28px 0;color:var(--steel);font-size:14px}
+
+@media(max-width:960px){
+  nav{display:none}
+  .hero h1{grid-column:1/13;padding-bottom:20px}
+  .hero-img{grid-column:3/13;grid-row:2;margin-top:10px}
+  .hero-text{grid-column:1/13;grid-row:3;padding:40px 0}
+  section{padding:70px 0}
+  .head{flex-direction:column;align-items:start;gap:14px}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:260px 220px 220px}
+  .cat:nth-child(1){grid-column:1/3;grid-row:1}
+  .cat:nth-child(4){grid-column:1/3}
+  .why-grid{grid-template-columns:1fr;gap:40px}
+  .why-item{padding:0;border:0;border-top:1px solid #3A444C;padding-top:28px}
+  .why-item svg{margin-bottom:24px}
+  .goods{grid-template-columns:1fr 1fr}
+  .good:nth-child(3n+2){margin-top:0}
+  .good:nth-child(even){margin-top:40px}
+  .box{grid-template-columns:1fr}
+  .box-text{padding:56px 28px;margin:0}
+}
+@media(max-width:560px){
+  .goods{grid-template-columns:1fr}
+  .good:nth-child(even){margin-top:0}
+  .hero-img{grid-column:2/13}
+  .box-btns{padding:40px 28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Лорди - Мебель</a>
+    <nav><a href="#catalog">Каталог</a><a href="#why">Почему мы</a><a href="#popular">Популярное</a><a href="#contact">Связаться</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <h1>Мебель для вашего дома</h1>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=80" alt="Гостиная с диваном"></div>
+    <div class="hero-text">
+      <p>Широкий ассортимент. Свой шоурум. Доставка и сборка.</p>
+      <a class="btn btn-dark" href="#catalog">Смотреть каталог</a>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="head"><h2>Категории</h2><p>Подберём модель, размер и цвет под ваш интерьер.</p></div>
+    <div class="bento">
+      <a class="cat" href="#popular"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Диваны" loading="lazy"><div><h3>Диваны</h3><span>Прямые, угловые, модульные</span></div></a>
+      <a class="cat" href="#popular"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80" alt="Шкафы" loading="lazy"><div><h3>Шкафы</h3><span>Купе и распашные</span></div></a>
+      <a class="cat" href="#popular"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80" alt="Кухни" loading="lazy"><div><h3>Кухни</h3><span>Готовые и на заказ</span></div></a>
+      <a class="cat" href="#popular"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1100&q=80" alt="Кровати" loading="lazy"><div><h3>Кровати</h3><span>С матрасами и без</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head"><h2>Почему мы</h2><p>Мебель, в которой удобно жить каждый день.</p></div>
+    <div class="why-grid">
+      <div class="why-item">
+        <svg viewBox="0 0 48 48"><path d="M5 20 24 6l19 14"/><path d="M9 18v24h30V18"/><path d="M20 42V28h8v14"/></svg>
+        <h3>Собственный шоурум</h3>
+        <p>Посидите на диване, откройте шкаф, оцените ткань и фурнитуру вживую до покупки.</p>
+      </div>
+      <div class="why-item">
+        <svg viewBox="0 0 48 48"><path d="M24 4 8 10v13c0 10 7 17 16 21 9-4 16-11 16-21V10z"/><path d="m16 24 6 6 10-12"/></svg>
+        <h3>Гарантия</h3>
+        <p>Отвечаем за качество каждого изделия и решаем вопросы, если они возникли после покупки.</p>
+      </div>
+      <div class="why-item">
+        <svg viewBox="0 0 48 48"><path d="M3 11h27v24H3z"/><path d="M30 19h9l6 8v8H30z"/><circle cx="13" cy="37" r="4"/><circle cx="37" cy="37" r="4"/></svg>
+        <h3>Доставка и сборка</h3>
+        <p>Привезём в удобное время, соберём и унесём упаковку. Вам остаётся расставить подушки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="popular">
+  <div class="wrap">
+    <div class="head"><h2>Популярные товары</h2><p>То, что чаще всего выбирают наши покупатели.</p></div>
+    <div class="goods">
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80" alt="Диван" loading="lazy"></div><h3>Диван «Нордик»</h3><div class="row"><span>Диваны</span><span class="price">от 54 900 ₽</span></div></article>
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Угловой диван" loading="lazy"></div><h3>Угловой диван «Лофт»</h3><div class="row"><span>Диваны</span><span class="price">от 79 900 ₽</span></div></article>
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Кровать" loading="lazy"></div><h3>Кровать «Милан»</h3><div class="row"><span>Кровати</span><span class="price">от 38 500 ₽</span></div></article>
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="Кухня" loading="lazy"></div><h3>Кухня «Скандинавия»</h3><div class="row"><span>Кухни</span><span class="price">от 96 000 ₽</span></div></article>
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80" alt="Шкаф" loading="lazy"></div><h3>Шкаф-купе «Вега»</h3><div class="row"><span>Шкафы</span><span class="price">от 42 900 ₽</span></div></article>
+      <article class="good"><div class="ph"><img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcdf8e?auto=format&fit=crop&w=800&q=80" alt="Гостиная" loading="lazy"></div><h3>Комплект для гостиной</h3><div class="row"><span>Наборы</span><span class="price">от 67 500 ₽</span></div></article>
+    </div>
+    <div class="more"><a class="btn btn-line" href="#contact">Получить полный каталог</a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="box">
+    <div class="box-text">
+      <h2>Подберём мебель под ваш дом</h2>
+      <p>Напишите нам в удобный мессенджер: расскажем про наличие, цены и сроки доставки.</p>
+    </div>
+    <div class="box-btns">
+      <a class="btn" href="https://wa.me/79000000000" target="_blank" rel="noopener"><span>Написать в WhatsApp</span><span>→</span></a>
+      <a class="btn" href="https://t.me/username" target="_blank" rel="noopener"><span>Написать в Telegram</span><span>→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© Лорди - Мебель. Мебель для вашего дома.</div></footer>
+
+</body>
+</html>
